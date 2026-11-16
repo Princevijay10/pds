@@ -22,7 +22,6 @@ import uploadRoutes from "./routes/uploadRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import pushRoutes from "./routes/pushRoutes.js";
 import siteSettingsRoutes from "./routes/siteSettingsRoutes.js";
-import automationRoutes from "./routes/automationRoutes.js";
 import { ensurePortfolioProjects } from "./seedPortfolio.js";
 
 dotenv.config();
@@ -110,7 +109,6 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/push", pushRoutes);
 app.use("/api/site-settings", siteSettingsRoutes);
-app.use("/api/automation", automationRoutes);
 
 app.use("/api", notFound);
 
