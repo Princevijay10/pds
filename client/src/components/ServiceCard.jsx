@@ -83,7 +83,7 @@ const ServiceCard = ({ service, index = 0 }) => {
         <div className="mt-auto grid gap-2 pt-6">
           <Link
             to={"/services/" + service._id}
-            className="btn-gold w-full px-3 py-2.5 text-xs sm:text-sm"
+            className="inline-flex items-center justify-center gap-1.5 py-1 text-xs font-semibold text-ivory/70 transition-colors hover:text-gold-400 sm:text-sm"
             aria-label={"Read more about " + service.title}
           >
             Read More <ArrowRight size={15} />
