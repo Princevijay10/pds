@@ -1,3 +1,4 @@
+import slugify from "slugify";
 import Portfolio from "./models/Portfolio.js";
 
 const PROJECTS = [
@@ -38,11 +39,13 @@ const PROJECTS = [
 
 export const ensurePortfolioProjects = async () => {
   for (const project of PROJECTS) {
-    await Portfolio.updateOne(
-      { title: project.title },
-      { $setOnInsert: project },
-      { upsert: true }
-    );
+    const existing = await Portfolio.exists({ title: project.title });
+    if (!existing) {
+      await Portfolio.create({
+        ...project,
+        slug: slugify(project.title, { lower: true, strict: true }),
+      });
+    }
   }
   console.log("Portfolio projects checked.");
 };

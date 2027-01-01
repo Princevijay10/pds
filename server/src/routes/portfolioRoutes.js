@@ -1,5 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
+import slugify from "slugify";
 import { body, validationResult } from "express-validator";
 import Portfolio from "../models/Portfolio.js";
 import { protect, adminOnly } from "../middleware/auth.js";
@@ -53,15 +54,15 @@ const DEFAULT_PROJECTS = [
 ];
 
 const ensureDefaultProjects = async () => {
-  await Promise.all(
-    DEFAULT_PROJECTS.map((project) =>
-      Portfolio.updateOne(
-        { title: project.title },
-        { $set: project },
-        { upsert: true, runValidators: true }
-      )
-    )
-  );
+  for (const project of DEFAULT_PROJECTS) {
+    const existing = await Portfolio.exists({ title: project.title });
+    if (!existing) {
+      await Portfolio.create({
+        ...project,
+        slug: slugify(project.title, { lower: true, strict: true }),
+      });
+    }
+  }
 };
 
 const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -69,8 +70,6 @@ const optionalUrl = (value) => value === undefined || value === null || value ==
 
 router.get("/", async (req, res, next) => {
   try {
-    // Keep the public portfolio self-healing so deployment/startup timing or an
-    // empty MongoDB collection cannot leave the public page with only one card.
     await ensureDefaultProjects();
 
     const { category, featured } = req.query;

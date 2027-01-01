@@ -48,17 +48,23 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const configuredOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
+const allowedOrigins = new Set([
+  ...configuredOrigins,
+  "https://princedigitalstudio.onrender.com",
+  "http://localhost:5173",
+]);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
+      if (!origin || allowedOrigins.has(origin.replace(/\/$/, ""))) {
         return callback(null, true);
       }
+      console.error(`CORS origin not allowed: ${origin}`);
       return callback(new Error("CORS origin not allowed"));
     },
     credentials: true,
