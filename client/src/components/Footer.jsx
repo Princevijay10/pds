@@ -51,7 +51,7 @@ const Footer = () => {
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory/55">
                 Have a project in mind? Let&apos;s turn your ideas into something amazing.
               </p>
-              <Link to="/contact" className="btn-gold mt-5">
+              <Link to="/contact" className="btn-ghost mt-5">
                 Contact Us <ArrowUpRight size={17} />
               </Link>
             </div>
@@ -129,7 +129,7 @@ const Footer = () => {
               </a>
               <a
                 href="mailto:contact.princedigitalstudio@gmail.com"
-                className="flex items-start gap-2 break-all hover:text-gold-300"
+                className="flex items-start gap-2 whitespace-nowrap hover:text-gold-300"
               >
                 <Mail size={14} className="mt-0.5 shrink-0 text-gold-400" aria-hidden="true" />
                 contact.princedigitalstudio@gmail.com
