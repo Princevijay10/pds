@@ -13,12 +13,6 @@ const categories = [
   "Logo & Brand Identity",
 ];
 
-const SELECTED_PROJECTS = [
-  "Prince Digital Studio",
-  "Rajasthan Shiksha Mahavidyalaya",
-  "ResumeGeniusAI",
-];
-
 const FALLBACK_PROJECTS = [
   {
     _id: "pds-fallback",
@@ -58,14 +52,10 @@ const FALLBACK_PROJECTS = [
   },
 ];
 
-const filterProjects = (projects, active) => {
-  const selected = projects
-    .filter((project) => SELECTED_PROJECTS.includes(project.title))
-    .filter((project) => active === "All" || project.category === active)
-    .sort((a, b) => SELECTED_PROJECTS.indexOf(a.title) - SELECTED_PROJECTS.indexOf(b.title));
-
-  return selected;
-};
+const filterProjects = (projects, active) =>
+  projects
+    .filter((project) => project.published !== false)
+    .filter((project) => active === "All" || project.category === active);
 
 const Portfolio = () => {
   const [projects, setProjects] = useState([]);
