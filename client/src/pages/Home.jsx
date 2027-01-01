@@ -227,12 +227,12 @@ const Home = () => {
                   </div>
                 </div>
               </div>
+              <img
+                src={logo}
+                alt="Prince Digital Studio medallion logo"
+                className="absolute bottom-4 left-4 h-20 w-20 rounded-full border-4 border-obsidian shadow-gold animate-float sm:h-24 sm:w-24"
+              />
             </div>
-            <img
-              src={logo}
-              alt="Prince Digital Studio medallion logo"
-              className="absolute bottom-4 left-4 h-20 w-20 rounded-full border-4 border-obsidian shadow-gold animate-float sm:h-24 sm:w-24"
-            />
           </motion.div>
         </div>
       </section>
