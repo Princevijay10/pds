@@ -302,7 +302,7 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="card-surface group p-8 transition-colors duration-300 hover:border-gold-400/50"
+                  className="card-surface group flex h-full flex-col p-8 transition-colors duration-300 hover:border-gold-400/50"
                 >
                   <div className="badge-medallion h-14 w-14 text-gold-400">
                     <item.icon size={26} />
@@ -312,7 +312,7 @@ const Home = () => {
                   <p className="mt-3 text-sm leading-relaxed text-ivory/60">{item.description}</p>
                   <Link
                     to="/contact"
-                    className="mt-6 inline-flex items-center gap-1.5 font-accent text-sm font-semibold text-ivory/80 transition-colors group-hover:text-gold-400"
+                    className="mt-auto inline-flex items-center gap-1.5 pt-6 font-accent text-sm font-semibold text-ivory/80 transition-colors group-hover:text-gold-400"
                   >
                     Start a project <ArrowUpRight size={16} />
                   </Link>
